@@ -1,0 +1,532 @@
+{
+  "info": {
+    "name": "Task Manager API",
+    "description": "Complete Postman collection for the Task Manager REST API.\n\nBase URL: http://localhost:8080\n\nEndpoints:\n- GET /api/tasks\n- GET /api/tasks/{id}\n- POST /api/tasks\n- PUT /api/tasks/{id}\n- DELETE /api/tasks/{id}",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "taskmanager-ai"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "taskId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Tasks CRUD",
+      "description": "Core CRUD operations for task management",
+      "item": [
+        {
+          "name": "Get All Tasks",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tasks"]
+            },
+            "description": "Retrieve all tasks. Supports optional query parameters for sorting and searching."
+          },
+          "response": [
+            {
+              "name": "200 - All Tasks",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/tasks",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "tasks"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "body": "[{\"id\":1,\"title\":\"Set up project structure\",\"description\":\"Initialize Spring Boot backend and React frontend\",\"status\":\"DONE\",\"dueDate\":\"2026-04-10\"},{\"id\":2,\"title\":\"Implement REST API\",\"description\":\"Create CRUD endpoints for task management\",\"status\":\"IN_PROGRESS\",\"dueDate\":\"2026-04-15\"}]"
+            }
+          ]
+        },
+        {
+          "name": "Get All Tasks - Sort by Status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks?sortBy=status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tasks"],
+              "query": [
+                {
+                  "key": "sortBy",
+                  "value": "status",
+                  "description": "Sort by: 'status' or 'dueDate'"
+                }
+              ]
+            },
+            "description": "Retrieve all tasks sorted by status (DONE, IN_PROGRESS, TODO)."
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Tasks - Sort by Due Date",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks?sortBy=dueDate",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tasks"],
+              "query": [
+                {
+                  "key": "sortBy",
+                  "value": "dueDate",
+                  "description": "Sort by due date ascending"
+                }
+              ]
+            },
+            "description": "Retrieve all tasks sorted by due date in ascending order."
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Tasks - Search by Title",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks?search=REST",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tasks"],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "REST",
+                  "description": "Search tasks by title keyword (case-insensitive)"
+                }
+              ]
+            },
+            "description": "Search tasks by title containing the keyword."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Task by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tasks", "{{taskId}}"]
+            },
+            "description": "Retrieve a single task by its unique ID."
+          },
+          "response": [
+            {
+              "name": "200 - Task Found",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/tasks/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "tasks", "1"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "body": "{\"id\":1,\"title\":\"Set up project structure\",\"description\":\"Initialize Spring Boot backend and React frontend\",\"status\":\"DONE\",\"dueDate\":\"2026-04-10\"}"
+            }
+          ]
+        },
+        {
+          "name": "Get Task by ID - Not Found",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks/999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tasks", "999"]
+            },
+            "description": "Attempt to retrieve a non-existent task. Expects 404."
+          },
+          "response": [
+            {
+              "name": "404 - Not Found",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/tasks/999",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "tasks", "999"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "body": "{\"timestamp\":\"2026-04-15T10:00:00\",\"status\":404,\"error\":\"Not Found\",\"message\":\"Task not found with id: 999\"}"
+            }
+          ]
+        },
+        {
+          "name": "Create Task",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "pm.collectionVariables.set('taskId', jsonData.id);",
+                  "",
+                  "pm.test('Status code is 201', function() {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Task has an ID', function() {",
+                  "    pm.expect(jsonData.id).to.be.a('number');",
+                  "});",
+                  "",
+                  "pm.test('Title matches', function() {",
+                  "    pm.expect(jsonData.title).to.eql('New Task from Postman');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"New Task from Postman\",\n  \"description\": \"This task was created via the Postman collection\",\n  \"status\": \"TODO\",\n  \"dueDate\": \"2026-06-01\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tasks"]
+            },
+            "description": "Create a new task. The response includes the auto-generated ID."
+          },
+          "response": [
+            {
+              "name": "201 - Created",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/api/tasks",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "tasks"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"New Task from Postman\",\n  \"description\": \"This task was created via the Postman collection\",\n  \"status\": \"TODO\",\n  \"dueDate\": \"2026-06-01\"\n}"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "body": "{\"id\":6,\"title\":\"New Task from Postman\",\"description\":\"This task was created via the Postman collection\",\"status\":\"TODO\",\"dueDate\":\"2026-06-01\"}"
+            }
+          ]
+        },
+        {
+          "name": "Create Task - Validation Error (Empty Title)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"\",\n  \"status\": \"TODO\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tasks"]
+            },
+            "description": "Attempt to create a task with an empty title. Expects 400 with field errors."
+          },
+          "response": [
+            {
+              "name": "400 - Validation Error",
+              "status": "Bad Request",
+              "code": 400,
+              "body": "{\"timestamp\":\"2026-04-15T10:00:00\",\"status\":400,\"error\":\"Validation Failed\",\"fieldErrors\":{\"title\":\"Title is required\"}}"
+            }
+          ]
+        },
+        {
+          "name": "Create Task - Minimal (No Optional Fields)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Minimal Task\",\n  \"status\": \"TODO\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tasks"]
+            },
+            "description": "Create a task with only required fields (title and status)."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Task",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Task Title\",\n  \"description\": \"Updated description with more details\",\n  \"status\": \"IN_PROGRESS\",\n  \"dueDate\": \"2026-07-15\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tasks", "{{taskId}}"]
+            },
+            "description": "Update an existing task by ID with new title, description, status, and due date."
+          },
+          "response": [
+            {
+              "name": "200 - Updated",
+              "status": "OK",
+              "code": 200,
+              "body": "{\"id\":1,\"title\":\"Updated Task Title\",\"description\":\"Updated description with more details\",\"status\":\"IN_PROGRESS\",\"dueDate\":\"2026-07-15\"}"
+            }
+          ]
+        },
+        {
+          "name": "Update Task - Change Status to DONE",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Set up project structure\",\n  \"description\": \"Initialize Spring Boot backend and React frontend\",\n  \"status\": \"DONE\",\n  \"dueDate\": \"2026-04-10\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tasks", "1"]
+            },
+            "description": "Update a task to mark it as DONE."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Task - Not Found",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Does Not Exist\",\n  \"status\": \"TODO\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks/999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tasks", "999"]
+            },
+            "description": "Attempt to update a non-existent task. Expects 404."
+          },
+          "response": [
+            {
+              "name": "404 - Not Found",
+              "status": "Not Found",
+              "code": 404,
+              "body": "{\"timestamp\":\"2026-04-15T10:00:00\",\"status\":404,\"error\":\"Not Found\",\"message\":\"Task not found with id: 999\"}"
+            }
+          ]
+        },
+        {
+          "name": "Delete Task",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tasks", "{{taskId}}"]
+            },
+            "description": "Delete a task by its ID. Returns 204 No Content on success."
+          },
+          "response": [
+            {
+              "name": "204 - Deleted",
+              "status": "No Content",
+              "code": 204,
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "Delete Task - Not Found",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tasks/999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tasks", "999"]
+            },
+            "description": "Attempt to delete a non-existent task. Expects 404."
+          },
+          "response": [
+            {
+              "name": "404 - Not Found",
+              "status": "Not Found",
+              "code": 404,
+              "body": "{\"timestamp\":\"2026-04-15T10:00:00\",\"status\":404,\"error\":\"Not Found\",\"message\":\"Task not found with id: 999\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Health & Docs",
+      "description": "Actuator health check and API documentation endpoints",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/actuator/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["actuator", "health"]
+            },
+            "description": "Spring Boot Actuator health endpoint."
+          },
+          "response": [
+            {
+              "name": "200 - Healthy",
+              "status": "OK",
+              "code": 200,
+              "body": "{\"status\":\"UP\"}"
+            }
+          ]
+        },
+        {
+          "name": "OpenAPI Spec (JSON)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api-docs",
+              "host": ["{{baseUrl}}"],
+              "path": ["api-docs"]
+            },
+            "description": "OpenAPI 3.0 specification in JSON format."
+          },
+          "response": []
+        },
+        {
+          "name": "Swagger UI",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/swagger-ui.html",
+              "host": ["{{baseUrl}}"],
+              "path": ["swagger-ui.html"]
+            },
+            "description": "Interactive Swagger UI for API testing."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
+

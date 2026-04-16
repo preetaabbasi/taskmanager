@@ -1,0 +1,31 @@
+meta {
+  name: Create Task - Validation Error (Empty Title)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/tasks
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "title": "",
+    "status": "TODO"
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Attempt to create a task with an empty title. Expects 400 with field errors.
+}

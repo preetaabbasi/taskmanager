@@ -1,0 +1,33 @@
+meta {
+  name: Update Task - Change Status to DONE
+  type: http
+  seq: 11
+}
+
+put {
+  url: {{baseUrl}}/api/tasks/1
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "title": "Set up project structure",
+    "description": "Initialize Spring Boot backend and React frontend",
+    "status": "DONE",
+    "dueDate": "2026-04-10"
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Update a task to mark it as DONE.
+}

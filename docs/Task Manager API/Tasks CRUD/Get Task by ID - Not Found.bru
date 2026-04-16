@@ -1,0 +1,23 @@
+meta {
+  name: Get Task by ID - Not Found
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/tasks/999
+  body: none
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Attempt to retrieve a non-existent task. Expects 404.
+}

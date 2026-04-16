@@ -1,0 +1,23 @@
+meta {
+  name: Get Task by ID
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/tasks/{{taskId}}
+  body: none
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve a single task by its unique ID.
+}

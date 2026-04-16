@@ -1,0 +1,23 @@
+meta {
+  name: Get All Tasks
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/tasks
+  body: none
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve all tasks. Supports optional query parameters for sorting and searching.
+}

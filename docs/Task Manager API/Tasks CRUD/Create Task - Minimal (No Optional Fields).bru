@@ -1,0 +1,31 @@
+meta {
+  name: Create Task - Minimal (No Optional Fields)
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/api/tasks
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "title": "Minimal Task",
+    "status": "TODO"
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Create a task with only required fields (title and status).
+}

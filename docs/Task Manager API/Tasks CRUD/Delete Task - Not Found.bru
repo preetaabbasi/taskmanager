@@ -1,0 +1,19 @@
+meta {
+  name: Delete Task - Not Found
+  type: http
+  seq: 14
+}
+
+delete {
+  url: {{baseUrl}}/api/tasks/999
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Attempt to delete a non-existent task. Expects 404.
+}

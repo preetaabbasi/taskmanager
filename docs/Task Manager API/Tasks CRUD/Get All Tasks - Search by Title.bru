@@ -1,0 +1,27 @@
+meta {
+  name: Get All Tasks - Search by Title
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/tasks?search=REST
+  body: none
+  auth: inherit
+}
+
+params:query {
+  search: REST
+}
+
+headers {
+  Accept: application/json
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Search tasks by title containing the keyword.
+}
